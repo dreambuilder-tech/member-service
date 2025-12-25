@@ -1,0 +1,28 @@
+DROP TABLE IF EXISTS `member`.`members`;
+CREATE TABLE `member`.`members` (
+    `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `account` VARCHAR(40) DEFAULT NULL COMMENT '用户账号',
+    `area_code` VARCHAR(8) DEFAULT NULL COMMENT '区号',
+    `phone` VARBINARY(128) DEFAULT NULL COMMENT '手机号(加密)',
+    `phone_digest` CHAR(43) DEFAULT NULL COMMENT '手机号(索引)',
+    `password` VARCHAR(100) NOT NULL DEFAULT '' COMMENT '密码',
+    `pin` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT 'PIN',
+    `payee_code` VARCHAR(64) NOT NULL COMMENT '收款码',
+    `real_name` VARBINARY(128) DEFAULT NULL COMMENT '实名姓名(加密)',
+    `real_name_digest` CHAR(43) DEFAULT NULL COMMENT '实名姓名(索引)',
+    `nickname` VARCHAR(40) NOT NULL DEFAULT '' COMMENT '会员昵称',
+    `avatar` VARCHAR(400) NOT NULL DEFAULT '' COMMENT '会员头像URL',
+    `email` VARCHAR(200) NOT NULL DEFAULT '',
+    `lang` VARCHAR(20) NOT NULL DEFAULT '' COMMENT '语言码',
+    `status` INT NOT NULL DEFAULT 1 COMMENT '状态',
+    `last_login_ip` VARCHAR(50) NOT NULL DEFAULT '' COMMENT '最近登录IP',
+    `last_login_at` BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '最近登录时间',
+    `login_times` INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '总登录次数',
+    `register_ip` VARCHAR(50) NOT NULL DEFAULT '' COMMENT '注册IP',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`) USING BTREE,
+    UNIQUE KEY `uk_account` (`account`) USING BTREE,
+    UNIQUE KEY `uk_area_code_phone` (`area_code`, `phone_digest`) USING BTREE,
+    UNIQUE KEY `uk_payee_code` (payee_code) USING BTREE
+) ENGINE=INNODB AUTO_INCREMENT=10000 DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
